@@ -61,7 +61,7 @@ export default function Projects() {
       </motion.div>
 
       <div className="grid grid-cols-1 gap-12 md:gap-24">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <motion.div
             key={project.id}
             initial={{ opacity: 0, y: 50, filter: "blur(10px)" }}
