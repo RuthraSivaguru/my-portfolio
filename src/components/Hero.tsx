@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import resume from "../assets/RuthraSivaguru_k.pdf";
 
 export default function Hero() {
   return (
@@ -60,7 +61,8 @@ export default function Hero() {
             View Projects <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
           <a
-            href="/resume.pdf"
+            href={resume}
+            download="RuthraSivaguru_k.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-lg border border-border bg-background hover:bg-secondary px-6 py-3 font-medium transition-colors"

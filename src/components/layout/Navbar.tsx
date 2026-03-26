@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { useThemeStore } from "../store/useThemeStore";
-import { cn } from "../utils/cn";
+import { cn } from "@/utils/cn";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -13,7 +13,6 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useThemeStore();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -37,23 +36,12 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-secondary transition-colors"
-              aria-label="Toggle Theme"
-            >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-secondary transition-colors"
-            >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
+            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md hover:bg-secondary transition-colors"

@@ -4,12 +4,10 @@ import {
   Code2,
   FileJson,
   Mail,
-  Moon,
-  Sun,
   Terminal,
 } from "lucide-react";
-import { useThemeStore } from "../store/useThemeStore";
-import { cn } from "../utils/cn";
+import { cn } from "@/utils/cn";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const sidebarLinks = [
   { href: "/", label: "_overview.md", icon: <Terminal size={18} /> },
@@ -28,7 +26,6 @@ const sidebarLinks = [
 ];
 
 export default function Sidebar() {
-  const { theme, toggleTheme } = useThemeStore();
   const location = useLocation();
 
   return (
@@ -70,14 +67,9 @@ export default function Sidebar() {
         })}
       </div>
 
-      <div className="px-6 mt-auto">
-        <button
-          onClick={toggleTheme}
-          className="flex items-center gap-3 w-full px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-colors"
-        >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
-        </button>
+      <div className="px-6 mt-auto flex items-center gap-3">
+        <span className="text-sm font-medium text-muted-foreground">Theme</span>
+        <ThemeToggle />
       </div>
     </aside>
   );

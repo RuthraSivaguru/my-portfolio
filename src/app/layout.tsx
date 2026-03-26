@@ -1,9 +1,8 @@
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
+import { Link, Outlet, ScrollRestoration, useLocation } from "@tanstack/react-router";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { BackgroundGlow } from "../components/BackgroundGlow";
-import CustomCursor from "../components/CustomCursor";
-import { useThemeStore } from "../store/useThemeStore";
+import { BackgroundGlow } from "@/components/ui/BackgroundGlow";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -14,15 +13,11 @@ const navLinks = [
 ];
 
 export default function Layout() {
-  const { theme } = useThemeStore();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
 
-  // Force dark mode logic for Cyberpunk theme
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.add("dark");
-  }, [theme]);
+  // Theme root class logic is handled in ThemeProvider in App.tsx now
+
 
   // Navbar scroll effect
   useEffect(() => {
@@ -34,9 +29,13 @@ export default function Layout() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full bg-black text-white font-sans selection:bg-cyan-500/30 selection:text-cyan-100 cursor-none">
-      <CustomCursor />
+    <div className="min-h-screen w-full bg-background text-foreground font-sans selection:bg-cyan-500/30 selection:text-cyan-100 transition-colors duration-300 relative overflow-x-hidden">
       <BackgroundGlow />
+
+      {/* Theme Toggle Button (Top Right) */}
+      <div className="fixed top-6 right-6 md:top-8 md:right-8 z-[100]">
+        <ThemeToggle />
+      </div>
 
       {/* Floating Glass Navbar */}
       <motion.nav
@@ -48,23 +47,23 @@ export default function Layout() {
         }`}
       >
         <div
-          className={`flex items-center gap-6 md:gap-10 px-8 py-3 rounded-full border border-white/10 transition-all duration-500 shadow-2xl ${
+          className={`flex items-center gap-6 md:gap-10 px-8 py-3 rounded-full border border-border/50 transition-all duration-500 shadow-xl ${
             scrolled
-              ? "bg-black/60 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.5)] border-white/20"
-              : "bg-black/20 backdrop-blur-md"
+              ? "bg-black/60 dark:bg-black/60 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.1)] dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] border-white/20 dark:border-white/20"
+              : "bg-white/20 dark:bg-black/20 backdrop-blur-md"
           }`}
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
-              className="relative text-[10px] md:text-sm font-bold tracking-[0.2em] text-white/50 hover:text-white transition-colors [&.active]:text-cyan-400 group uppercase"
+              className="relative text-[10px] md:text-sm font-bold tracking-[0.2em] text-foreground/50 hover:text-foreground transition-colors [&.active]:text-primary group uppercase"
             >
               {link.label}
               {location.pathname === link.href && (
                 <motion.span
                   layoutId="navIndicator"
-                  className="absolute -bottom-2 left-1/2 -translateX-1/2 w-1 h-1 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]"
+                  className="absolute -bottom-2 left-1/2 -translateX-1/2 w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_currentColor]"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
@@ -73,20 +72,18 @@ export default function Layout() {
         </div>
       </motion.nav>
 
-      {/* Page Content with AnimatePresence */}
-      <main className="relative z-10 min-h-screen pt-32 pb-20 px-4 md:px-12 max-w-[1400px] mx-auto flex flex-col items-center justify-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, scale: 0.98, filter: "blur(10px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, scale: 1.02, filter: "blur(10px)" }}
-            transition={{ duration: 0.5, ease: "anticipate" }}
-            className="w-full h-full"
-          >
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+      {/* Page Content */}
+      <main className="relative z-10 w-full min-h-screen pt-32 pb-20 px-4 md:px-12 max-w-[1400px] mx-auto flex flex-col items-center justify-center">
+        <ScrollRestoration />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="w-full flex-grow flex flex-col"
+        >
+          <Outlet />
+        </motion.div>
       </main>
     </div>
   );
